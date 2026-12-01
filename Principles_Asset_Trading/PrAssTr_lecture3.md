@@ -10,9 +10,9 @@ The YTM uses **one rate** for all cash flows of a bond. In reality, every maturi
 
 ---
 
-## 2. Spot rates and the term structure
+## 1. Spot rates and the term structure
 
-### 2.1 Why YTM is not enough
+### 1.1 Why YTM is not enough
 
 Two bonds in the market:
 
@@ -23,7 +23,7 @@ Two bonds in the market:
 
 The YTM forces **one** rate on every cash flow. If rates differ by maturity, the YTM is just an average, **weighted by when the cash comes in**.
 
-### 2.2 Spot rates
+### 1.2 Spot rates
 
 The **n-year spot rate** $r_n$ is the annual interest you receive if you fix an investment for $n$ years, starting today. The curve of $r_1, r_2, \dots, r_n$ is the **(interest-rate) term structure**. Discount each cash flow at **its own** spot rate:
 
@@ -49,9 +49,9 @@ These are exactly the market prices, so **both bonds are fairly priced**. The YT
 
 ---
 
-## 3. Forward rates
+## 2. Forward rates
 
-### 3.1 Definition and derivation
+### 2.1 Definition and derivation
 
 The forward rate $f_{i,j}$ is the rate agreed **today** for a loan that runs from time $i$ to time $j$. Notation: the lecture uses both $r_n$ and $s_n$ for spot rates.
 
@@ -78,9 +78,9 @@ On €100 borrowed at year 1, you repay €107.01 at year 2.
 
 $$1 + f_{n-1,n} = \frac{(1+s_n)^n}{(1+s_{n-1})^{n-1}}$$
 
-For the curve in §2.2 this gives forwards of 7.01%, 9.03%, 11.06% and 13.09%. An upward-sloping spot curve implies forwards **above** the spot rates.
+For the curve in §1.2 this gives forwards of 7.01%, 9.03%, 11.06% and 13.09%. An upward-sloping spot curve implies forwards **above** the spot rates.
 
-### 3.2 Choosing between strategies
+### 2.2 Choosing between strategies
 
 To invest for 2 years, you can:
 
@@ -96,20 +96,20 @@ Strategy B is equivalent to 5% followed by 7.01%, because $1.06^2 = 1.05 \cdot 1
 - **Choose B (fix)** if you expect next year's 1-year spot rate to be **below 7.01%**.
 - **Choose A (roll)** if you expect it to be **above 7.01%**.
 
-### 3.3 Why is the spot curve usually rising?
+### 2.3 Why is the spot curve usually rising?
 
 - **Expectations hypothesis:** forward rates are the market's forecast of future spot rates. A rising curve means the market expects rates to go up.
 - **Risk perspective (liquidity preference):** next year's spot rate is **uncertain**. To commit for longer, investors demand a forward rate **above** the expected future spot rate. That risk premium makes the curve slope up even when rates aren't expected to rise.
 
 ---
 
-## 4. Real vs nominal interest
+## 3. Real vs nominal interest
 
-### 4.1 Intuition
+### 3.1 Intuition
 
 The bank grows your savings from $A$ to $A \cdot (1+r)$ **in euros**. That says nothing about how much **stuff** you can buy.
 
-### 4.2 Worked example: bread
+### 3.2 Worked example: bread
 
 - The bank pays 10%, so €2.00 becomes €2.20.
 - Bread inflation is 6%, so a loaf goes from €2.00 to €2.12.
@@ -119,7 +119,7 @@ The bank grows your savings from $A$ to $A \cdot (1+r)$ **in euros**. That says 
 
 $$1 + r_{\text{real}} = \frac{1 + r_{\text{nominal}}}{1 + i} = \frac{1.10}{1.06} = 1.038 \;\Rightarrow\; r_{\text{real}} = 3.8\%$$
 
-### 4.3 Fisher's theory
+### 3.3 Fisher's theory
 
 Changes in the nominal rate are driven by the **expected inflation rate** $i$:
 
@@ -134,9 +134,9 @@ The approximation gives 10% − 6% = 4%, while the exact value is 3.77%. The gap
 
 ---
 
-## 5. Valuation of equity
+## 4. Valuation of equity
 
-### 5.1 The same formula as a bond
+### 4.1 The same formula as a bond
 
 $$PV(\text{stock}) = PV(\text{cash flows to receive}) = PV(\text{expected dividends})$$
 
@@ -152,7 +152,7 @@ $$P_0 = \frac{DIV_1}{1+r} + \frac{DIV_2}{(1+r)^2} + \dots + \frac{DIV_n + P_n}{(
 
 As $n \to \infty$, the term $\frac{P_n}{(1+r)^n} \to 0$. So **the price equals the PV of all future dividends**. Price gains are simply future dividends seen by the next buyer.
 
-### 5.2 Constant dividend
+### 4.2 Constant dividend
 
 With $DIV_k = D$ forever, the stock is a perpetuity:
 
@@ -164,7 +164,7 @@ $$P_0 = \frac{D}{r}$$
 - Selling at 100 instead: $P_0 = 37.41$. The sale price 20 years out only adds about 3.
 - Over an infinite horizon: $P_0 = 5 / 0.15 = 33.33$.
 
-### 5.3 Constant growth: the Gordon growth model
+### 4.3 Constant growth: the Gordon growth model
 
 With $DIV_k = D \cdot (1+g)^{k-1}$:
 
@@ -190,9 +190,9 @@ With that selling price, the table gives exactly **100**. Likewise, the constant
 
 ---
 
-## 6. Cost of equity capital
+## 5. Cost of equity capital
 
-### 6.1 Inverting Gordon
+### 5.1 Inverting Gordon
 
 Rearranging $P_0 = \frac{DIV_1}{r-g}$ gives
 
