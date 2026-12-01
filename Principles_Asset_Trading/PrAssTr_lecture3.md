@@ -10,14 +10,6 @@ The YTM uses **one rate** for all cash flows of a bond. In reality, every maturi
 
 ---
 
-## 1. Recap
-
-The recap covers Lecture 2: simple vs compound interest, effective vs nominal rate ($(1 + 5\%/4)^4 - 1 = 5.09\%$), continuous compounding ($e^r$), bond cash flows and YTM, the price–yield chart (convexity), duration and volatility. See the Lecture 2 notes.
-
-⚠️ The recap calls the price–yield chart a **"Yield Curve"**. That's the wrong name. A yield curve plots **yield against maturity**; that chart plots **price against yield**. The real yield/spot curve is what this lecture introduces in §2.
-
----
-
 ## 2. Spot rates and the term structure
 
 ### 2.1 Why YTM is not enough
@@ -28,8 +20,6 @@ Two bonds in the market:
 | --------- | ------- | ----- |
 | 5%, 5 yr  | 85.211  | 8.78% |
 | 10%, 5 yr | 105.429 | 8.62% |
-
-The slide labels them "2034", but the prices match 5-year bonds on the curve below, so treat them as 5-year bonds.
 
 The YTM forces **one** rate on every cash flow. If rates differ by maturity, the YTM is just an average, **weighted by when the cash comes in**.
 
@@ -129,8 +119,6 @@ The bank grows your savings from $A$ to $A \cdot (1+r)$ **in euros**. That says 
 
 $$1 + r_{\text{real}} = \frac{1 + r_{\text{nominal}}}{1 + i} = \frac{1.10}{1.06} = 1.038 \;\Rightarrow\; r_{\text{real}} = 3.8\%$$
 
-⚠️ The lecture's formula has **"inflation rate"** in the denominator. It should be **1 + inflation rate** (1.06, not 0.06).
-
 ### 4.3 Fisher's theory
 
 Changes in the nominal rate are driven by the **expected inflation rate** $i$:
@@ -142,7 +130,7 @@ The approximation gives 10% − 6% = 4%, while the exact value is 3.77%. The gap
 - In practice you know the **nominal** return in advance, but not the **real** one, because future inflation is unknown.
 - **The lecture's claim:** "the real interest cannot be negative (in a normal situation)", but this is **not true for perishable goods**.
   - **The logic:** you can buy **durable** goods now and store them. A negative real rate would make holding goods better than lending money. You can't store perishable goods (bread, vegetables), so no such floor exists for them.
-  - **In practice [beyond slides]:** real rates _have_ been clearly negative. In 2022, eurozone inflation was about 10% while ECB rates were around 0–2%. The intro lecture's "negative interest" and "post-COVID inflation" topics are examples.
+  - **In practice:** real rates _have_ been clearly negative. In 2022, eurozone inflation was about 10% while ECB rates were around 0–2%. The intro lecture's "negative interest" and "post-COVID inflation" topics are examples.
 
 ---
 
@@ -212,90 +200,6 @@ $$r = \frac{DIV_1}{P_0} + g = \text{dividend yield} + \text{growth rate}$$
 
 Take a **stable business** such as a utility, where "constant growth forever" is a reasonable assumption.
 
-### 6.2 Worked example: Northwest Natural Gas (NWN)
-
-From Yahoo: price about \$46.44, dividend \$1.66, EPS \$2.83.
-
-$$\text{Dividend yield} = \frac{1.66}{46.44} = 3.57\%$$
-
-Yahoo shows 3.60%, because it uses a slightly different price.
-
-**Estimating $g$:**
-
-1. **Analysts' forecasts** of dividend or earnings growth.
-2. **Historical** dividend growth rates.
-3. **Sustainable growth [beyond slides, B&M]:** $g = \text{plowback ratio} \cdot ROE$.
-   - Plowback = 1 − payout = $1 - 1.66/2.83 = 41\%$ of earnings is reinvested.
-   - Those earnings grow at the return on equity.
-
-_Illustration (assumed g):_ with $g = 4\%$, $r \approx 3.6\% + 4\% = 7.6\%$.
-
-Estimates are noisy, so B&M's advice is to average over a **group of similar firms** (e.g. several utilities) rather than trust one company. **[beyond slides]**
-
----
-
-## Questions from the lecture
-
-**Q1. The 10% bond (YTM 8.62%) vs the 5% bond (YTM 8.78%): is the 10% bond a better or a worse deal?**
-**Answer:** Neither. Both are **fairly priced** on the same spot curve (85.21 and 105.43).
-_Why:_ the YTM is an average rate weighted by cash-flow timing. The 10% bond receives more of its value early, at low spot rates, so its average comes out lower. A lower YTM here doesn't mean "worse"; it reflects a different payment pattern.
-
-**Q2. You lend €100 next year for one year. What interest would you want to receive?**
-(The slide says "borrow", but asks what you'd _receive_, so it means lending.)
-**Answer:** The forward rate $f_{1,2} = 7.01\%$, i.e. €107.01 back at year 2.
-_Why:_ you can build this exact loan today from spot trades (§3.1): lend $100/1.05$ for 1 year and borrow the same amount for 2 years at 6%. Any other rate would allow arbitrage.
-
-**Q3. Investing for 2 years: which rate "??%" in year 2 makes rolling over equal to fixing at 6%?**
-**Answer:** 7.01%.
-_Why:_ $1.06^2 = 1.05 \cdot (1 + f_{1,2})$. If you expect next year's 1-year spot rate below 7.01%, fix now at 6%; above it, roll over.
-
-**Q4. You get 10% interest and bread gets 6% more expensive. What is your real interest ("?%")?**
-**Answer:** 3.8% (exactly 3.77%).
-_Why:_ €2.20 buys $2.20 / 2.12 = 1.038$ loaves instead of 1. Real interest measures growth in goods, not euros: $1.10 / 1.06 - 1$.
-
-**Q5. How important is the stock price in 1 year?**
-**Answer:** Very important. In the constant-dividend example ($D = 5$, $r = 15\%$), about **87%** of today's price comes from $P_1$.
-_Why:_ $P_0 = (5 + 33.33) / 1.15 = 33.33$, and $P_1$ contributes $33.33 / 1.15 = 28.99$ of that. But $P_1$ is itself just the PV of the dividends after year 1. That's why, taken to the limit, the price equals the PV of all dividends.
-
-**Q6. You can sell for 100 at year 20 instead of 50 (constant dividend). What will the stock price be?**
-**Answer:** 37.41 instead of 34.35, about +3.
-_Why:_ an extra 50 received in 20 years is worth only $50 \cdot 0.0611 = 3.05$ today. Far-away cash flows barely matter at 15%, which is why the terminal term goes to 0.
-
-**Q7. In reality dividends grow. Why?**
-**Answer:** Firms **reinvest** part of their earnings (plowback). New investments raise future earnings, and with them future dividends. Inflation also raises nominal earnings over time.
-_Why:_ a firm that paid out all earnings and never invested would just keep a constant dividend. Growth comes from retained earnings earning a return (§6.2).
-
-**Q8. What should you pay if dividends grow 10% every year?**
-**Answer:** €100: $P_0 = 5 / (0.15 - 0.10)$. The 20-year table with a sale at 50 gives only 61.95.
-_Why:_ growing dividends are worth much more than a flat stream of 5. The Gordon formula is the infinite-horizon value.
-
-**Q9. Again, what if you can sell for 100 instead of 50 (growing dividends)?**
-**Answer:** 65.00 instead of 61.95.
-_Why:_ same effect as Q6. The extra 50 is worth only 3.05 today. The table is still far from 100 because both selling prices are far too low (see Q10).
-
-**Q10. Why did we not arrive at 100 in the previous table? What should the selling price have been?**
-**Answer:** $P_{20} = 5 \cdot 1.1^{20} / 0.05 = 672.75$. With that selling price, the table gives exactly 100.
-_Why:_ the buyer at year 20 pays the PV of all dividends from year 21 onward, which by then have grown to $5 \cdot 1.1^{20} = 33.64$ per year. A selling price of 50 or 100 ignores that growth.
-
-**Q11. Derive $P_0 \to D/(r-g)$ (homework assignment).**
-**Hint only**, since this is an assignment:
-
-1. Write the dividend sum as a **geometric series** with ratio $q = \frac{1+g}{1+r}$.
-2. Use $\sum_{k=1}^{n} q^{k-1} = \frac{1 - q^n}{1 - q}$.
-3. Simplify $\frac{D}{1+r} \cdot \frac{1}{1-q}$.
-4. Check what happens to $q^n$ as $n \to \infty$ when $g < r$.
-
-Send me your derivation and I'll check it.
-
-**Q12. How do you determine the growth rate g?**
-**Answer:** Three ways:
-
-- analysts' forecasts
-- historical dividend growth
-- sustainable growth $g$ = plowback ratio · ROE
-
-_Why:_ $g$ can't be observed, so each method estimates it. Since $r = DIV_1/P_0 + g$, any error in $g$ goes one-to-one into the cost of equity. That's why you average over several similar firms. (The third method and the averaging advice are **[beyond slides]**, from B&M.)
-
 ---
 
 ## Key-formulas box
@@ -305,36 +209,3 @@ $$PV = c_0 + \sum_{k=1}^{n} \frac{c_k}{(1+r_k)^k} \qquad f_{1,2} = \frac{(1+s_2)
 $$1 + r_{\text{nominal}} = (1 + r_{\text{real}}) \cdot (1 + i) \qquad r_{\text{real}} \approx r_{\text{nominal}} - i$$
 
 $$P_0 = \frac{DIV_1 + P_1}{1+r} \qquad P_0 = \frac{D}{r} \qquad P_0 = \frac{DIV_1}{r-g} \qquad r = \frac{DIV_1}{P_0} + g$$
-
-## Python check
-
-```python
-s = [0.05, 0.06, 0.07, 0.08, 0.09]
-pv = lambda cf: sum(c/(1+s[k])**(k+1) for k, c in enumerate(cf))
-print(round(pv([5]*4 + [105]), 2), round(pv([10]*4 + [110]), 2))  # 85.21 105.43
-
-print(round(1.06**2/1.05 - 1, 4))   # 0.0701  (forward f12)
-print(round(1.10/1.06 - 1, 4))      # 0.0377  (real rate)
-
-r, D, g = 0.15, 5, 0.10
-stock = lambda g, sell, n=20: sum(D*(1+g)**(k-1)/(1+r)**k for k in range(1, n+1)) + sell/(1+r)**n
-print(round(stock(0, 50), 2), round(stock(g, 50), 2))   # 34.35 61.95
-print(round(stock(g, D*(1+g)**20/(r-g)), 2))           # 100.0
-```
-
----
-
-## Links to earlier lectures
-
-- **Lecture 2:** YTM was the single discount rate. Spot rates refine it, one rate per maturity, and the YTM is their cash-flow-weighted average. The WSJ Treasury table was already a term structure.
-- **Lecture 1:** $P_0 = D/r$ is the perpetuity $P = A/r$, and the Gordon formula is a growing perpetuity. The cost of equity is the opportunity cost of capital for shareholders (the 12% "stock-like risk" rate).
-- **Lecture 1:** the one-period stock formula $P_0 = (DIV_1 + P_1)/(1+r)$ is the same PV logic as the office building ($420 / 1.12$).
-- **Intro:** Fisher links to the inflation actuality: negative real rates after COVID. The intro's ETFs as "passive investing" link to using market prices ($P_0$) to back out $r$.
-
-## Open questions
-
-1. Does the lecturer mean "real rates can't be negative" as a theoretical equilibrium claim, given the real negative rates of 2020–2022?
-2. How are spot rates found in practice when most bonds pay coupons? (Bootstrapping from bond prices, or zero-coupon strips.) **[beyond slides]**
-3. Expectations vs risk premium: can you ever separate the two from market data?
-4. What if a firm pays no dividends (many tech firms)? Does "PV of dividends" still work, e.g. via buybacks or future dividends? **[beyond slides]**
-5. How does the Gordon model connect to CAPM for estimating $r$ (later in the course)?
