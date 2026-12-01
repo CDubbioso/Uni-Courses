@@ -4,15 +4,9 @@
 
 ---
 
-## Summary
-
-Every investment is a **cash-flow stream**. Investing means trading assets so that the resulting stream best matches the investor's preferences. To compare cash flows at different dates, you move them to the same point in time by **discounting**. The discount rate is the **opportunity cost of capital**: the expected return the market offers on an investment with the **same risk**. A project creates value when **NPV > 0**, which is equivalent to its **rate of return > opportunity cost of capital**. The NPV rule is right for every shareholder, saver or spender alike, **provided capital markets are efficient**. Recurring cash flows are valued with closed-form formulas: perpetuity, delayed perpetuity, annuity and amortization.
-
----
-
 ## 1. Cash-flow streams
 
-Cash flows at several points in time form a **cash-flow stream**.
+Cash flows at several points in time form a **Cash-Flow Stream**.
 
 | Asset                        | t = 0          | t = 1      | t = 2                                   |
 | ---------------------------- | -------------- | ---------- | --------------------------------------- |
@@ -64,8 +58,8 @@ $$PV = \frac{420{,}000}{1.12} = 375{,}000 \qquad NPV = 375{,}000 - 370{,}000 = +
 
 - A **higher discount rate gives a lower PV.** You pay less now for a _risky_ euro, which is the same as demanding a higher return.
 - The gap 420 → 375 splits into two parts:
-  - **time value of money:** 420 → 400, i.e. €20k
-  - **risk:** 400 → 375, i.e. €25k
+  - **Time Value of Money:** 420 → 400, i.e. €20k
+  - **Risk:** 400 → 375, i.e. €25k
 
 > **Rule:** discount uncertain cash flows at the average return of investments with the **same risk**, not at the risk-free rate.
 
@@ -75,16 +69,18 @@ $$PV = \frac{420{,}000}{1.12} = 375{,}000 \qquad NPV = 375{,}000 - 370{,}000 = +
 
 ### 3.1 Definition
 
-The **opportunity cost of capital** is the average return the market offers on an investment with the **same risk profile**. It's what you give up by investing in the project instead. It sounds simple, but finding the "same" risk profile is hard.
+The **Opportunity Cost of Capital** is the average return the market offers on an investment with the **same risk profile**. It's what you give up by investing in the project instead. It sounds simple, but finding the "same" risk profile is hard.
 
-### 3.2 Rate of return (one period)
+$\longrightarrow$ _At this level of risk, can the project beat what the market already pays?_
+
+### 3.2 Rate of Return (one period)
 
 $$ROR = \frac{\text{Revenue} - \text{Investment}}{\text{Investment}} = \frac{420 - 370}{370} = 13.5\%$$
 
-### 3.3 Two equivalent decision rules
+### 3.3 Two equivalent decision rules to determine whether to start a project:
 
 1. **NPV rule:** accept if NPV > 0.
-2. **Rate-of-return rule:** accept if ROR > opportunity cost of capital.
+2. **Rate-of-Return rule:** accept if ROR > opportunity cost of capital.
 
 - Check with the office building: 13.5% > 12%, which matches NPV = +5k > 0.
 - The rate of return is also called the **internal rate of return (IRR)** and is expressed as an **annual** rate.
@@ -109,14 +105,14 @@ $$NPV = \frac{110}{1.15} - 100 = 95.65 - 100 = -4.35$$
 
 - Intuition: you can buy the same risky payoff for €95.65 in the market, so paying €100 for it destroys €4.35.
 
-### 3.5 Exam trap: "but the bank lends at 8%"
+### Exam trap: "but the bank lends at 8%"
 
 Suppose the company can borrow at 8%. **The opportunity cost stays at 15%**: it depends on the _project's risk_, not on how you finance it.
 
-- **Why not?** **[beyond slides, B&M reasoning]**
+- **Why not?**
   - If you borrow €100 at 8%, the best use of it is still stock X, which offers 15% for the same risk.
   - Putting the money into the project instead forgoes that 15%, so the 15% is the cost.
-- **Why does the bank lend at 8%?** **[beyond slides]**
+- **Why does the bank lend at 8%?**
   - The bank's loan is **safer** than the project. The firm must repay whatever the project's outcome, and the bank has a claim on all the firm's assets and a higher priority than shareholders.
   - The 8% therefore prices the _loan's_ lower risk, not the project's risk.
   - The shareholders carry the project risk and demand 15%.
@@ -132,9 +128,7 @@ Take the office building again: invest 370, receive 420 in 1 year, rate 5%. **Ca
 | Without the project | 370                  | 370 · 1.05 = **388.5** |
 | With the project    | 420 / 1.05 = **400** | **420**                |
 
-- ⚠️ The lecture labels the "not doing the project" intercept as **385**. The correct value is 370 · 1.05 = **388.5**.
-
-  ![Consumption possibilities with and without the project (the 385 label should be 388.5)](../Figures/PrAssTr/PrAssTr_lecture1_consumption-lines.png)
+![Consumption possibilities with and without the project (the 385 label should be 388.5)](../Figures/PrAssTr/PrAssTr_lecture1_consumption-lines.png)
 
 - The "with project" line lies above the other one **everywhere**. The vertical gap at "now" is 400 − 370 = 30 = **NPV**.
 
@@ -159,13 +153,12 @@ B's gain of 200 − 185 = €15k is exactly B's share of the NPV: $30 \cdot \tfr
 
 ### 4.2 The goal of the company
 
-- The board's goal is **creating shareholder value**. Managers should act in shareholders' interest by doing **NPV > 0 projects only**.
-- **Why not maximise profit?** **[beyond slides]** Accounting profit ignores the **timing** and the **risk** of cash flows. NPV includes both.
-- The lecture also opens the **shareholder vs stakeholder** debate. The alternative view says employees, society and the environment also count.
+- The board's goal is **CREATING SHAREHOLDER VALUE**. Managers should act in shareholders' interest by doing **NPV > 0 projects only**.
+- **Why not maximise profit?** Accounting profit ignores the **timing** and the **risk** of cash flows. NPV includes both.
 
 ---
 
-## 5. Valuation formulae
+## 5. Valuation formulas
 
 Notation: $A$ = cash flow per period, $r$ = rate per period, and the **first payment falls at the end of period 1** (not "now").
 
@@ -187,7 +180,7 @@ Payments run from $n+1$ onward. At time $n$ this is a normal perpetuity worth $P
 
 $$\boxed{P_{(n,\infty]} = \frac{P}{(1+r)^n} = \frac{A}{r \cdot (1+r)^n}}$$
 
-### 5.3 Annuity (payments at 1 … n)
+### 5.3 Annuity (until now + n)
 
 ![Annuity = perpetuity minus a perpetuity delayed by n](../Figures/PrAssTr/PrAssTr_lecture1_annuity.png)
 
@@ -207,7 +200,7 @@ $$\boxed{A = \frac{r \cdot (1+r)^n}{(1+r)^n - 1} \cdot P_{(0,n]}}$$
 
 **Worked example: mortgage.** A €250,000 loan at 5.4% for 30 years, repaid monthly.
 
-1. Monthly rate: $r = 5.4\% / 12 = 0.0045$.
+1. Annual rate: $R = 5.4\% / 12 = 0.0045 \lungrightarrow$ Montly rate: $r = 5.4\% / 12 = 0.054 / 12 = 0.0045$
 2. Number of payments: $n = 30 \cdot 12 = 360$.
 3. Monthly payment:
 
@@ -215,75 +208,6 @@ $$A = \frac{0.0045 \cdot 1.0045^{360}}{1.0045^{360} - 1} \cdot 250{,}000 \approx
 
 - **Month 1 split:** interest $= 0.0045 \cdot 250{,}000 = €1{,}125$, so only €278.83 goes to repaying the loan. Early payments are mostly interest.
 - **Total paid** $= 1{,}403.83 \cdot 360 \approx €505{,}378$, about twice the loan.
-
-> **Exam traps**
->
-> - **Match $r$ and $n$ to the payment period.** Monthly payments need a monthly rate _and_ $n$ in months.
-> - The lecture uses **nominal / 12**. If 5.4% were an _effective_ annual rate, the monthly rate would be $1.054^{1/12} - 1 = 0.439\%$ and $A \approx €1{,}384$. Nominal vs effective rates come in a later lecture.
-> - All these formulas assume the **first payment one period from now**. If the first payment is today, add $A$ or multiply by $(1+r)$.
-
----
-
-## Questions from the lecture
-
-**Q1. Asset trading deals with various types of assets. Examples?**
-**Answer:** Stocks, bonds, savings and term deposits, ETFs, derivatives (futures, options, swaps, turbos), plus real estate, commodities, currencies and crypto.
-_Why:_ an asset is anything that carries value and produces a (possibly uncertain) cash-flow stream. That's the definition that makes it tradeable.
-
-**Q2. The book is about corporate finance, the course about asset trading. What is the difference?**
-**Answer:** Corporate finance is about how **corporations** finance their activities. Asset trading is **broader**: it covers the trading of value-carrying assets by **retail, institutional and corporate** investors in the market.
-_Why:_ the same tools (PV, NPV, cost of capital) apply to anyone trading assets, not just to a firm's financial manager.
-
-**Q3. In the corporation diagram (financial markets ⇄ financial manager ⇄ operations), the arrows are cash flows. What happens at each arrow?**
-**Answer:**
-
-![Cash flows between operations, the financial manager and the financial markets](../Figures/PrAssTr/PrAssTr_lecture1_corporation-cash-flows.png)
-
-1. Investors buy the firm's securities, and cash flows from the markets to the financial manager.
-2. The manager invests that cash in operations (develop, produce, sell).
-3. Operations generate cash, which flows back to the manager.
-4. That cash is either (a) **reinvested** in the firm or (b) **returned** to investors as dividends or interest.
-
-_Why:_ the financial manager is the link between the markets and the business. Every arrow is money moving, which is the cash-flow view of Lecture 1.
-
-**Q4. Can you think of another instrument than shares?**
-**Answer:** **Bonds / bank loans** (debt).
-_Why:_ a firm can raise money by selling ownership (equity) or by borrowing (debt). With debt, investors get fixed coupons and their nominal back, not ownership.
-
-**Q5. Who is the boss of the company, and how is this arranged?**
-**Answer:** The **shareholders**. At the shareholder meeting they appoint the board, which appoints and oversees management.
-_Why:_ shareholders own the company and carry the residual risk, so they have final decision power. This is also why the goal is shareholder value (§4.2).
-
-**Q6. Is the office building a good investment, i.e. do you prefer €420k in one year over €370k now?**
-**Answer:** Yes. NPV = +30k at 5% (risk-free) and still +5k at 12% (stock-like risk).
-_Why:_ €420k in a year is worth €400k (or €375k if risky) today, which is more than the €370k it costs (§2.3).
-
-**Q7. Discounting at 12% instead of 5%: will the PV of the €420k increase or decrease?**
-**Answer:** Decrease, from 400 to 375.
-_Why:_ you pay less today for a risky euro, which is the same as demanding a higher return (§2.3).
-
-**Q8. The project (invest 100, payoff 80/110/140) vs a stock with the same outcomes at 95.65: which do you prefer and why?**
-**Answer:** The stock.
-_Why:_ it gives the identical risky payoff for 95.65 instead of 100. The project's expected return of 10% is below the 15% opportunity cost, so NPV = −4.35 (§3.4).
-
-**Q9. The bank lends at 8%. Does that justify the project? Why not? Then why does the bank lend at 8%?**
-**Answer:** No. The opportunity cost stays at 15%. The bank lends at 8% because its loan is **safer** than the project.
-_Why:_ the cost of capital depends on the project's risk, not on the financing. Borrowed money could still earn 15% in stock X at the same risk. The loan has a claim on the whole firm and priority over shareholders, so it needs a lower return (§3.5).
-
-**Q10. You want to consume part now and part later: what possibilities do you have?**
-**Answer:** Any point on the line through (370 now, 388.5 next year) without the project, or (400 now, 420 next year) with it.
-_Why:_ borrowing and lending at 5% lets you slide along a line with slope −1.05. The project shifts the whole line outward by the NPV (§4).
-
-**Q11. Two investors with €185k each: saver A and spender B. What is their strategy?**
-**Answer:** A invests in the project and has €210k next year (vs €194.25k at the bank). B invests in the project, borrows €200k against the €210k payoff and spends €200k now (vs €185k).
-_Why:_ capital markets move cash through time, so a positive-NPV project helps both savers and spenders (§4.1).
-
-**Q12. What should be the goal of the board? Why not increasing profit? Shareholders vs stakeholders?**
-**Answer:** **Creating shareholder value**, by doing only NPV > 0 projects.
-_Why:_
-
-- Profit ignores the **timing** and **risk** of cash flows; NPV includes both.
-- The stakeholder view adds employees, society and the environment. NPV-maximisation ignores those unless their effects are priced into the cash flows (§4.2).
 
 ---
 
@@ -294,29 +218,3 @@ $$PV = \frac{C_t}{(1+r)^t} \qquad FV = C_0 \cdot (1+r)^t \qquad NPV = -C_0 + \su
 $$ROR = \frac{\text{Revenue} - \text{Investment}}{\text{Investment}} \qquad \text{Accept if } NPV > 0 \iff ROR > r_{\text{opp}}$$
 
 $$P = \frac{A}{r} \qquad P_{(n,\infty]} = \frac{A}{r \cdot (1+r)^n} \qquad P_{(0,n]} = \frac{A}{r}\left(1 - \frac{1}{(1+r)^n}\right) \qquad A = \frac{r \cdot (1+r)^n}{(1+r)^n - 1} \cdot P_{(0,n]}$$
-
-## Python check
-
-```python
-P, r, n = 250_000, 0.054/12, 360
-A = r*(1+r)**n / ((1+r)**n - 1) * P
-print(round(A, 2))            # 1403.83
-print(round(110/1.15 - 100, 2))  # -4.35  (three-scenario NPV)
-```
-
----
-
-## Links to the intro lecture
-
-- The bond cash-flow stream (coupons + nominal) is the intro's bond definition, now **valued**. Bond pricing = an annuity of coupons + the discounted nominal.
-- The risk-free rate = the **government bond** rate (the intro's "safe haven"). Risky cash flows add a premium, the same logic as the **credit spread**.
-- "Passive investing is theoretically good" (intro, ETFs) is linked to **efficient capital markets**, which the NPV proof requires.
-- The shareholder meeting as "boss" (intro, stocks) is why the goal is **shareholder value**.
-
-## Open questions
-
-1. The "no project" intercept of 385: is it a typo for 388.5, or does the lecturer mean something else?
-2. How do you find the "same risk profile" in practice? (Answered later with CAPM / beta **[beyond slides]**.)
-3. With multi-year cash flows, ROR becomes the IRR, which must be solved numerically. When can the IRR and NPV rules disagree?
-4. What happens to the NPV argument if borrowing and lending rates differ (inefficient markets)?
-5. Shareholder vs stakeholder: does "NPV > 0 only" hold if externalities aren't priced?
